@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d7644d">
+  <meta name="description" content="Play a live surface, shape its waves, and mix your own ripple palettes.">
+  <title>Surface Waves studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./fonts/instrumentserif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./surface.js"></script>
+  <script defer src="./studio.js"></script>
+</head>
+<body>
+  <main class="studio">
+    <header class="topbar">
+      <div class="top-actions" id="top-actions">
+        <button class="ghost-button" id="learn" aria-haspopup="dialog"><i class="icon icon-spark" aria-hidden="true"></i><span>Motion notes</span></button>
+        <button class="export-button" id="export"><i class="icon icon-download" aria-hidden="true"></i><span>Export PNG</span></button>
+      </div>
+    </header>
+
+    <section class="stage" id="stage" aria-labelledby="scene-title">
+      <canvas id="surface" class="surface" tabindex="0" aria-label="Water surface. Tap or press Enter to add a ripple. Drag or use arrow keys to move the plane or rotate the sphere. Scroll, pinch, or press plus or minus to zoom."></canvas>
+      <p class="render-error" id="render-error" role="status" hidden>WebGL 2 is unavailable in this browser.</p>
+      <div class="stage-controls">
+        <div class="theme-tools" id="theme-tools">
+          <h1 id="scene-title">Apricot</h1>
+          <div class="preset-grid" id="presets" role="group" aria-label="Surface presets"></div>
+        </div>
+        <div class="panel" id="settings" aria-label="Surface controls" inert>
+          <div class="panel-clip">
+            <div class="panel-inner" id="panel-content"></div>
+          </div>
+        </div>
+        <div class="dock-bar">
+          <div class="option-tabs" id="option-tabs" role="group" aria-label="Editor panels">
+            <button type="button" class="tab" data-tab="waves" aria-expanded="false" aria-controls="settings"><i class="icon icon-wave" aria-hidden="true"></i><span>Waves</span></button>
+            <button type="button" class="tab" data-tab="palette" aria-expanded="false" aria-controls="settings"><i class="icon icon-palette" aria-hidden="true"></i><span>Palette</span></button>
+            <button type="button" class="tab" data-tab="motion" aria-expanded="false" aria-controls="settings"><i class="icon icon-motion" aria-hidden="true"></i><span>Motion</span></button>
+            <button type="button" class="tab" data-tab="view" aria-expanded="false" aria-controls="settings"><i class="icon icon-view" aria-hidden="true"></i><span>View</span></button>
+          </div>
+          <span class="dock-divider" aria-hidden="true"></span>
+          <div class="dock-actions" role="group" aria-label="Playback and view">
+            <button type="button" id="play" class="tab play-button" aria-label="Pause animation" title="Pause animation"><i class="icon icon-play" aria-hidden="true"></i></button>
+            <button type="button" id="expand" class="tab expand-button" aria-label="Fullscreen" title="Fullscreen" aria-pressed="false"><i class="icon icon-expand" aria-hidden="true"></i></button>
+            <button type="button" id="reset" class="tab reset-button" aria-label="Reset preset" title="Reset preset"><i class="icon icon-reset" aria-hidden="true"></i></button>
+            <button type="button" id="toggle-options" class="tab toggle-options" aria-label="Hide options" title="Hide options" aria-expanded="true" aria-controls="settings option-tabs theme-tools top-actions"><i class="icon icon-options" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <dialog id="motion-notes" class="notes" aria-labelledby="notes-title">
+      <div class="notes-header">
+        <h2 id="notes-title">Motion notes</h2>
+        <form method="dialog"><button class="ghost-button notes-close" aria-label="Close motion notes"><i class="icon icon-close" aria-hidden="true"></i></button></form>
+      </div>
+      <p lang="ko">두 아이콘이 같은 시간에 같은 거리를 이동해요. Linear는 일정한 속도로, Cubic Bézier는 빠르게 출발해 끝에서 천천히 멈춰요.</p>
+      <div class="example-row"><span>Linear</span><div class="motion-track"><i class="icon icon-ripple demo-icon" aria-hidden="true"></i></div></div>
+      <div class="example-row"><span>Cubic Bézier</span><div class="motion-track"><i class="icon icon-ripple demo-icon" aria-hidden="true"></i></div></div>
+      <label class="duration-control" for="demo-duration"><span>Duration</span><input id="demo-duration" type="range" min="120" max="850" step="10" value="420"><output for="demo-duration" id="duration-value">420 ms</output></label>
+      <div class="demo-actions"><button class="export-button" id="demo-play"><i class="icon icon-motion" aria-hidden="true"></i>Replay</button><code>cubic-bezier(.22, 1, .36, 1)</code></div>
+    </dialog>
+  </main>
+</body>
+</html>
